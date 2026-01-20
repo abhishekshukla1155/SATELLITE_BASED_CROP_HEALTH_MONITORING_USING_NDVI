@@ -1,0 +1,11 @@
+rasterio
+numpy
+pandas
+scikit-learn
+xgboost
+tensorflow
+matplotlib
+seaborn
+streamlit
+jupyter
+shap
