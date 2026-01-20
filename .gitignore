@@ -1,0 +1,14 @@
+# Ignore large satellite data
+*.tif
+
+# Python cache
+__pycache__/
+
+# Environment & system
+.env
+.DS_Store
+
+# Logs & Streamlit
+*.log
+.streamlit/
+
