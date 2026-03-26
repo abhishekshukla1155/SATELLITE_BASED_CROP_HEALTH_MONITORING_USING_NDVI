@@ -88,7 +88,7 @@ def plot_ndvi_preview(data):
             plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
             ax.set_title(titles[i], fontsize=12, fontweight='bold')
             ax.axis('off')
-            st.pyplot(fig, use_container_width=True)
+            st.pyplot(fig, width="stretch")
             plt.close(fig)
 
 def plot_health_map(pred_map):
@@ -123,7 +123,7 @@ def plot_health_map(pred_map):
     ax.axis('off')
     
     # Display in streamlit
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
     return fig
 
@@ -179,7 +179,18 @@ def main():
                     model_path = os.path.join(config.MODEL_DIR, "randomforest_model_v1.1.pkl")
                     
                     if os.path.exists(model_path):
-                        rf = joblib.load(model_path)
+                        try:
+                            # Handle potential version mismatch warnings
+                            import warnings
+                            with warnings.catch_warnings(record=True) as w:
+                                rf = joblib.load(model_path)
+                                if len(w) > 0 and "InconsistentVersionWarning" in str(w[-1].message):
+                                    st.warning(f"⚠️ Model Version Mismatch: {w[-1].message}. Consider retraining the model in this environment.")
+                        except Exception as e:
+                            st.error(f"❌ Failed to load model: {e}")
+                            st.info("💡 Try running the training script again in this environment: `python src/train_ml.py`")
+                            st.stop()
+                            
                         h, w, c = data.shape
                         flat_data = data.reshape(-1, c)
                         

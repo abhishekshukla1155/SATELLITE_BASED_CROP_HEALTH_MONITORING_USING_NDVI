@@ -1,11 +1,11 @@
 rasterio
 numpy
 pandas
-scikit-learn
+scikit-learn>=1.8.0
 xgboost
-tensorflow
 matplotlib
 seaborn
 streamlit
 jupyter
 shap
+watchdog
